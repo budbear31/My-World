@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10151d">
+<title>My World</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#0d1219;--panel:#151d28;--panel2:#1b2633;--line:#293747;--text:#edf3fa;--muted:#9aaabd;--accent:#8bc8ee;--accent2:#b7a6f5;--green:#91d7bb;--orange:#f1c58a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#1d3042 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1000px;margin:auto;padding:22px 18px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:10px 0 24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#8bc8ee,#b7a6f5);display:grid;place-items:center;color:#10151d;font-size:22px;font-weight:800}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--muted);font-weight:700}.brand h1{font-size:25px;line-height:1.1;margin:3px 0 0;letter-spacing:-.04em}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 13px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#0b1720;font-weight:750}.btn.small{padding:7px 10px;font-size:13px}.hero{padding:21px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,rgba(139,200,238,.12),rgba(183,166,245,.08)),var(--panel);margin-bottom:18px}.hero h2{font-size:21px;margin:0 0 5px}.hero p{margin:0;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 20px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}.stat b{font-size:23px;display:block}.stat span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:4px;margin:0 0 14px}.tab{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:8px 13px;background:transparent;color:var(--muted)}.tab.active{background:#26394b;color:var(--text);border-color:#47647c}
+.toolbar{display:flex;gap:9px;margin-bottom:14px}.toolbar input{flex:1;min-width:0}.field{background:#0f1721;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px 12px;width:100%;outline:none}.field:focus{border-color:var(--accent)}.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.item{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:15px;min-width:0}.item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.item h3{font-size:16px;margin:0 0 4px}.item p{color:var(--muted);margin:7px 0 12px;font-size:13px}.tag{display:inline-flex;padding:4px 8px;border-radius:99px;background:#243342;color:#b8d8ed;font-size:11px;font-weight:700}.status{font-size:11px;color:var(--green);margin-top:7px}.meta{display:flex;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:11px}.actions{display:flex;gap:7px;margin-top:12px}.empty{grid-column:1/-1;text-align:center;padding:38px 16px;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+dialog{width:min(540px,calc(100% - 24px));border:1px solid var(--line);border-radius:19px;background:var(--panel);color:var(--text);padding:0;box-shadow:0 25px 90px #0009}dialog::backdrop{background:#05080dcc;backdrop-filter:blur(4px)}.modal-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h2{margin:0;font-size:18px}.form{padding:18px 20px;display:grid;gap:12px}.form label{display:grid;gap:6px;color:var(--muted);font-size:12px;font-weight:650}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}.close{border:0;background:transparent;color:var(--muted);font-size:22px}.foot{margin-top:24px;color:var(--muted);font-size:11px;text-align:center}.notice{margin-top:14px;padding:12px;border:1px solid #46566a;border-radius:12px;color:var(--muted);font-size:12px}
+@media(max-width:620px){.wrap{padding:16px 13px 42px}.stats{grid-template-columns:repeat(2,1fr)}.items{grid-template-columns:1fr}.brand h1{font-size:22px}.top-actions .label{display:none}.hero{padding:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo">✦</div><div><div class="eyebrow">YOUR PERSONAL LIBRARY</div><h1>My World</h1></div></div>
+ <div class="top-actions"><button class="btn small" id="exportBtn">↥ <span class="label">Backup</span></button><button class="btn small" id="importBtn">↧ <span class="label">Import</span></button><button class="btn small" id="chatUpdateBtn">✦ <span class="label">ChatGPT update</span></button><button class="btn primary" id="addBtn">＋ <span class="label">Add</span></button></div>
+</header>
+<section class="hero"><h2>A place for every rabbit hole.</h2><p>Games, things to watch and read, hobbies, projects and ideas worth coming back to.</p></section>
+<section class="stats">
+ <div class="stat"><b id="totalCount">0</b><span>Saved things</span></div>
+ <div class="stat"><b id="activeCount">0</b><span>In progress</span></div>
+ <div class="stat"><b id="watchCount">0</b><span>To watch</span></div>
+ <div class="stat"><b id="readCount">0</b><span>To read</span></div>
+</section>
+<nav class="tabs" id="tabs">
+ <button class="tab active" data-filter="All">Everything</button><button class="tab" data-filter="Games">Games</button><button class="tab" data-filter="Watch">Watch</button><button class="tab" data-filter="Read">Read</button><button class="tab" data-filter="Interests">Interests</button><button class="tab" data-filter="Projects">Projects</button>
+</nav>
+<div class="toolbar"><input class="field" id="search" placeholder="Search your world…"><select class="field" id="sort" style="max-width:145px"><option value="recent">Recently added</option><option value="az">A–Z</option></select></div>
+<section class="items" id="items"></section>
+<div class="notice">Your library is saved in this browser on this device. Use <b>Backup</b> regularly to export a copy, or Import to restore/merge it. This starter version does not automatically sync with ChatGPT or other devices.</div>
+<div class="foot">MY WORLD · A small home for the things you discover</div>
+</div>
+<dialog id="editor">
+ <div class="modal-head"><h2 id="modalTitle">Add to My World</h2><button class="close" id="closeModal">×</button></div>
+ <form class="form" id="entryForm">
+  <input type="hidden" id="entryId">
+  <label>Name<input class="field" id="name" required maxlength="90" placeholder="e.g. Path of Exile 2"></label>
+  <label>Category<select class="field" id="category"><option>Games</option><option>Watch</option><option>Read</option><option>Interests</option><option>Projects</option></select></label>
+  <label>Short description<textarea class="field" id="description" rows="3" maxlength="500" placeholder="What is it, and why did it catch your interest?"></textarea></label>
+  <label>Status<select class="field" id="status"><option>Interested</option><option>In progress</option><option>Completed</option><option>On hold</option></select></label>
+  <label>Useful details<input class="field" id="details" maxlength="180" placeholder="Platform, order, runtime, pages, progress…"></label>
+  <label>Link (optional)<input class="field" id="link" type="url" placeholder="https://"></label>
+  <div class="form-actions"><button type="button" class="btn" id="cancelBtn">Cancel</button><button class="btn primary" type="submit">Save entry</button></div>
+ </form>
+</dialog>
+<dialog id="chatUpdate">
+ <div class="modal-head"><h2>Apply a ChatGPT update</h2><button class="close" id="closeChatUpdate">×</button></div>
+ <form class="form" id="chatUpdateForm">
+  <p style="color:var(--muted);font-size:13px;margin:0">Paste the update object ChatGPT gives you. It can add new interests or update existing entries by matching their names.</p>
+  <label>Update data<textarea class="field" id="updateJson" rows="9" placeholder='{"entries":[{"name":"Example","category":"Games","description":"Short note","status":"Interested","details":"Platform or estimated time"}]}' required></textarea></label>
+  <div class="form-actions"><button type="button" class="btn" id="cancelChatUpdate">Cancel</button><button class="btn primary" type="submit">Apply update</button></div>
+ </form>
+</dialog>
+<input type="file" id="fileInput" accept="application/json,.json" hidden>
+<script>
+const starter = [
+ {id:"s1",name:"Path of Exile 2",category:"Games",description:"Action RPG with character builds, loot and a long-term progression loop. Currently exploring a cold/lightning Sorcerer.",status:"In progress",details:"PC · Sorcerer · Act 2 (last discussed)",link:""},
+ {id:"s2",name:"Marvel Future Fight",category:"Games",description:"Marvel mobile action RPG with a roster to build and characters to develop.",status:"In progress",details:"Android · Free-to-play · Spider-Man, Miles Morales and Shuri",link:""},
+ {id:"s3",name:"Minecraft",category:"Games",description:"Creative building, survival progression, farms and multiplayer worlds.",status:"Interested",details:"Java + Bedrock · PC / PS5 cross-play questions",link:""},
+ {id:"s4",name:"The Simpsons",category:"Watch",description:"Modern seasons with current pop-culture references; last estimated viewing point was around season 31.",status:"In progress",details:"TV · Around season 31",link:""},
+ {id:"s5",name:"Dungeon Crawler Carl",category:"Read",description:"A humorous sci-fi/fantasy series. A current owned read to explore without spoilers.",status:"In progress",details:"Book 1 · Previously around page 57 of 468",link:""},
+ {id:"s6",name:"The Hunger Games",category:"Read",description:"Dystopian novel series; enjoyed the first two books previously.",status:"Interested",details:"Owns first four books",link:""},
+ {id:"s7",name:"Japanese",category:"Interests",description:"Small daily learning habit, using anime and manga as part of the motivation.",status:"Interested",details:"Aim: around 10 minutes a day",link:""},
+ {id:"s8",name:"Photography",category:"Interests",description:"Learning photography and experimenting with composition, exposure and creative techniques.",status:"In progress",details:"Canon EOS 700D · GCSE Photography",link:""},
+ {id:"s9",name:"JARVIS / EVIE",category:"Projects",description:"Local AI assistant project with voice, automation, memory and a dashboard.",status:"In progress",details:"Python · Ollama · Windows 11",link:""},
+ {id:"s10",name:"Linux laptop setup",category:"Projects",description:"Lightweight laptop environment with Hyprland, custom styling and a practical app setup.",status:"In progress",details:"ASUS E410K · Ubuntu · Hyprland",link:""}
+];
+let entries = JSON.parse(localStorage.getItem("myworld.entries") || "null") || starter;
+let filter = "All";
+const $ = id => document.getElementById(id);
+const save = () => localStorage.setItem("myworld.entries",JSON.stringify(entries));
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){
+ const q=$("search").value.toLowerCase(), sort=$("sort").value;
+ let list=entries.filter(x=>(filter==="All"||x.category===filter)&&[x.name,x.description,x.details,x.category].join(" ").toLowerCase().includes(q));
+ list.sort((a,b)=>sort==="az"?a.name.localeCompare(b.name):(b.updated||b.created||0)-(a.updated||a.created||0));
+ $("totalCount").textContent=entries.length;
+ $("activeCount").textContent=entries.filter(x=>x.status==="In progress").length;
+ $("watchCount").textContent=entries.filter(x=>x.category==="Watch"&&x.status==="Interested").length;
+ $("readCount").textContent=entries.filter(x=>x.category==="Read"&&x.status==="Interested").length;
+ $("items").innerHTML=list.length?list.map(x=>`<article class="item"><div class="item-top"><div><span class="tag">${esc(x.category)}</span><h3 style="margin-top:9px">${esc(x.name)}</h3></div><span style="color:var(--muted);font-size:17px">✦</span></div><p>${esc(x.description||"No description yet.")}</p><div class="meta"><span>${esc(x.status)}</span>${x.details?`<span>· ${esc(x.details)}</span>`:""}</div><div class="actions"><button class="btn small" onclick="editEntry('${x.id}')">Edit</button>${x.link?`<a class="btn small" href="${esc(x.link)}" target="_blank" rel="noopener">Open link ↗</a>`:""}<button class="btn small" onclick="deleteEntry('${x.id}')">Delete</button></div></article>`).join(""):`<div class="empty">Nothing here yet.<br>Save something you're curious about with the ＋ Add button.</div>`;
+}
+function openEditor(x){
+ $("entryForm").reset();$("entryId").value=x?.id||"";$("modalTitle").textContent=x?"Edit entry":"Add to My World";
+ if(x){$("name").value=x.name;$("category").value=x.category;$("description").value=x.description;$("status").value=x.status;$("details").value=x.details;$("link").value=x.link||"";}
+ $("editor").showModal();
+}
+window.editEntry=id=>openEditor(entries.find(x=>x.id===id));
+window.deleteEntry=id=>{if(confirm("Delete this entry?")){entries=entries.filter(x=>x.id!==id);save();render();}};
+$("addBtn").onclick=()=>openEditor();$("closeModal").onclick=$("cancelBtn").onclick=()=>$("editor").close();
+$("entryForm").onsubmit=e=>{e.preventDefault();let id=$("entryId").value,old=entries.find(x=>x.id===id);let x={id:id||("mw"+Date.now()),name:$("name").value.trim(),category:$("category").value,description:$("description").value.trim(),status:$("status").value,details:$("details").value.trim(),link:$("link").value.trim(),updated:Date.now(),created:old?.created||Date.now()};if(old)entries=entries.map(y=>y.id===id?x:y);else entries.unshift(x);save();render();$("editor").close();};
+$("tabs").onclick=e=>{let b=e.target.closest("button[data-filter]");if(!b)return;filter=b.dataset.filter;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render();};
+$("search").oninput=render;$("sort").onchange=render;
+$("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify({app:"My World",version:1,entries},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-world-backup.json";a.click();URL.revokeObjectURL(a.href);};
+$("importBtn").onclick=()=>$("fileInput").click();
+$("chatUpdateBtn").onclick=()=>$("chatUpdate").showModal();
+$("closeChatUpdate").onclick=$("cancelChatUpdate").onclick=()=>$("chatUpdate").close();
+$("chatUpdateForm").onsubmit=e=>{
+ e.preventDefault();
+ try{
+  const data=JSON.parse($("updateJson").value);
+  const incoming=Array.isArray(data)?data:data.entries;
+  if(!Array.isArray(incoming)||!incoming.length)throw Error();
+  incoming.forEach(raw=>{
+   if(!raw.name||!["Games","Watch","Read","Interests","Projects"].includes(raw.category))throw Error();
+   const existing=entries.find(x=>x.name.toLowerCase()===raw.name.toLowerCase());
+   const item={id:existing?.id||("mw"+Date.now()+Math.random().toString(16).slice(2,6)),name:String(raw.name).slice(0,90),category:raw.category,description:String(raw.description||"").slice(0,500),status:["Interested","In progress","Completed","On hold"].includes(raw.status)?raw.status:(existing?.status||"Interested"),details:String(raw.details||"").slice(0,180),link:String(raw.link||existing?.link||""),created:existing?.created||Date.now(),updated:Date.now()};
+   if(existing)entries=entries.map(x=>x.id===existing.id?item:x);else entries.unshift(item);
+  });
+  save();render();$("chatUpdate").close();$("updateJson").value="";alert("My World has been updated.");
+ }catch{alert("Couldn't apply that update. Check that the JSON is valid and each entry has a name and valid category.");}
+};
+$("fileInput").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text()),incoming=Array.isArray(data)?data:data.entries;if(!Array.isArray(incoming))throw Error();let map=new Map(entries.map(x=>[x.id,x]));incoming.forEach(x=>map.set(x.id||("imp"+Math.random()),x));entries=[...map.values()];save();render();alert("Import complete.");}catch{alert("That file doesn't look like a My World backup.");}e.target.value="";};
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+render();
+</script>
+</body></html>
